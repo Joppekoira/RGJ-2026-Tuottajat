@@ -176,6 +176,11 @@
                          "name":"bodyType",
                          "type":"string",
                          "value":"static"
+                        }, 
+                        {
+                         "name":"isSensor",
+                         "type":"bool",
+                         "value":true
                         }],
                  "rotation":0,
                  "type":"enemy",
