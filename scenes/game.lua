@@ -39,6 +39,9 @@ local hints = require( "scripts.hints" )
 -- gameConfig sisältää pelin säätöarvot, kuten vuorovaikutuksen ulottuvuuden.
 local gameConfig = require( "data.gameConfig" )
 
+--Elämämittarin toiminnallisuus
+local state = require("scripts.state")
+
 -- Luodaan uusi scene-objekti.
 local scene = composer.newScene()
 
@@ -209,9 +212,13 @@ local function onKeyEvent( action, phase )
 			-- alle oma haaransa. Poimittu esine on jo poistettu kartalta, joten se ei ole listassa.
 			local target = findInteractTarget( player, map:listTypes( "npc", "item" ) )
 
-			if target and target.type == "npc" then
+			if target and target.name == "enemy" then
 				-- Pysäytetään hahmo ja annetaan palaute: NPC pomppaa ja soitetaan
 				-- ääniefekti, jotta vuorovaikutus näkyy ja kuuluu.
+
+				--Highjackätään tämä funktio ampumiselle. Kokeillaan, saadaanko vastustajat häviämään
+				target.isVisible = false
+
 				if player.stop then
 					player:stop()
 				end
@@ -425,7 +432,8 @@ function scene:show( event )
 
 	if ( phase == "will" ) then
 		-- Ajetaan ennen kuin scene tulee näkyviin.
-
+		local lifeBar = display.newRect(20, 20, state.lifePoints*10, 10)
+		lifeBar:setFillColor(1, 0, 0)
 
 	elseif ( phase == "did" ) then
 		-- Ajetaan heti kun scene näkyy pelaajalle.
