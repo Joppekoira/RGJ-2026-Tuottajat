@@ -119,19 +119,7 @@
          "name":"Game",
          "objects":[
                 {
-                 "gid":2,
-                 "height":32,
-                 "id":1,
-                 "name":"hero",
-                 "rotation":0,
-                 "type":"hero",
-                 "visible":true,
-                 "width":32,
-                 "x":482,
-                 "y":2476
-                }, 
-                {
-                 "gid":6,
+                 "gid":7,
                  "height":32,
                  "id":16,
                  "name":"enemy",
@@ -154,7 +142,7 @@
                  "y":1942
                 }, 
                 {
-                 "gid":6,
+                 "gid":7,
                  "height":32,
                  "id":18,
                  "name":"enemy",
@@ -177,7 +165,7 @@
                  "y":1912
                 }, 
                 {
-                 "gid":6,
+                 "gid":7,
                  "height":32,
                  "id":19,
                  "name":"enemy",
@@ -205,7 +193,7 @@
                  "y":2560
                 }, 
                 {
-                 "gid":6,
+                 "gid":7,
                  "height":32,
                  "id":20,
                  "name":"enemy",
@@ -226,6 +214,18 @@
                  "width":32,
                  "x":837,
                  "y":2499
+                }, 
+                {
+                 "gid":1073741826,
+                 "height":32,
+                 "id":21,
+                 "name":"hero",
+                 "rotation":0,
+                 "type":"hero",
+                 "visible":true,
+                 "width":16,
+                 "x":468,
+                 "y":2588
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -234,7 +234,7 @@
          "y":0
         }],
  "nextlayerid":3,
- "nextobjectid":21,
+ "nextobjectid":22,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.2",
@@ -246,7 +246,7 @@
         }, 
         {
          "columns":6,
-         "firstgid":2,
+         "firstgid":3,
          "image":"characters.png",
          "imageheight":32,
          "imagewidth":192,

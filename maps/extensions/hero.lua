@@ -16,18 +16,18 @@ function M.new( instance )
 
 	-- Ladataan hahmojen image sheet. Frame 1 on pelaajahahmo.
 	local sheetOptions = {
-		width = 32,
+		width = 16,
 		height = 32,
-		numFrames = 6,
-		sheetContentWidth = 192,
+		numFrames = 1,
+		sheetContentWidth = 16,
 		sheetContentHeight = 32,
 	}
-	local characterSheet = graphics.newImageSheet( "maps/characters.png", sheetOptions )
+	local characterSheet = graphics.newImageSheet( "assets/tilesets/ship2.png", sheetOptions )
 
 	-- Rakennetaan hahmo omaan ryhmäänsä. Ryhmän sisällä oleva sprite voidaan
 	-- myöhemmin esimerkiksi flipata tai pompauttaa liikkeen tuntua varten.
 	local hero = display.newGroup()
-	hero.sprite = display.newImageRect( hero, characterSheet, 1, 32, 32 )
+	hero.sprite = display.newImageRect( hero, characterSheet,0, 16, 32 )
 	parentLayer:insert( hero )
 	hero.x, hero.y = x, y
 
