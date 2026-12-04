@@ -39,8 +39,10 @@ local hints = require( "scripts.hints" )
 -- gameConfig sisältää pelin säätöarvot, kuten vuorovaikutuksen ulottuvuuden.
 local gameConfig = require( "data.gameConfig" )
 
---Elämämittarin toiminnallisuus
+--Elämämittarin ja muiden pelitila-asioiden toiminnallisuus
 local state = require("scripts.state")
+
+local timer = require("timer")
 
 -- Luodaan uusi scene-objekti.
 local scene = composer.newScene()
@@ -63,9 +65,27 @@ local dialogueGroup
 -- aloitusrepliikki, joka ohjaa pelaajan kylän vanhimman luo.
 local newGame
 
+----------------------------------------------------
+--Muuttujia
+----------------------------------------------------
+
+local knockbackSpeed = 260
+local knockbackTime = 180
+local invTime = 1000
+local knockbackUntil = 0
+local invulnerableUntil = 0
+local lifeBar
+local sceneGroup
+
 --------------------------------------------------------------------------------------
 -- Muut funktiot:
 --------------------------------------------------------------------------------------
+
+local function updateLife()
+	display.remove(lifeBar)
+	lifeBar = display.newRect(sceneGroup, 20, 20, state.lifePoints*10, 10)
+	lifeBar:setFillColor(1, 0, 0)
+	end
 
 -- Weaver antaa omat <<...>>-komennot pelin käsiteltäväksi taulukkoina. Marlow antaa
 -- viestin komennolla "annaViesti", ja kylän vanhin ottaa sen vastaan komennolla "toimitaViesti".
@@ -250,7 +270,7 @@ end
 -- create: kutsutaan kun scene luodaan ensimmäistä kertaa,
 -- tai jos se on poistettu ja sitä luodaan uudelleen.
 function scene:create( event )
-	local sceneGroup = self.view
+	sceneGroup = self.view
 
 	-- Keskusteluikkunat piirretään scene-ryhmään, joka pysyy paikallaan ruudulla.
 	dialogueGroup = sceneGroup
@@ -432,11 +452,13 @@ function scene:show( event )
 
 	if ( phase == "will" ) then
 		-- Ajetaan ennen kuin scene tulee näkyviin.
-		local lifeBar = display.newRect(20, 20, state.lifePoints*10, 10)
-		lifeBar:setFillColor(1, 0, 0)
+
 
 	elseif ( phase == "did" ) then
 		-- Ajetaan heti kun scene näkyy pelaajalle.
+
+		--elämämittarin päivitys
+		updateLife()
 
 		-- Aletaan kuunnella liikkumisnäppäimiä ja toimintonäppäintä.
 		controls.start( onMovementEvent, onKeyEvent )
@@ -455,7 +477,47 @@ function scene:show( event )
 		end
 
 	end
-end
+
+	local function hurtHero( enemy )
+		local now = system.getTimer()
+		if now < invulnerableUntil then return end
+
+		state.lifePoints = state.lifePoints - 1
+		updateLife()
+
+		local dx = player.x - enemy.x
+		local dy = player.y - enemy.y
+		local length = math.sqrt( dx * dx + dy * dy )
+		if length == 0 then dx, dy, length = 0, 1, 1 end
+		dx, dy = dx / length, dy / length
+
+		player:setLinearVelocity( dx * knockbackSpeed, dy * knockbackSpeed )
+		knockbackUntil = now + knockbackTime
+		invulnerableUntil = now + invTime
+
+		transition.cancel( player )
+		player.alpha = 1
+		transition.blink( player, { time = 200 } )
+		timer.performWithDelay( invTime, function()
+			if player and player.removeSelf then
+				transition.cancel( player )
+				player.alpha = 1
+			end
+		end )
+
+		if state.lifePoints <= 0 then
+			-- game over
+		end
+	end
+
+	local function onHeroCollision( self, event )
+		if event.phase == "began" and event.other.isEnemy then
+			hurtHero( event.other )
+		end
+	end
+	player.collision = onHeroCollision
+	player:addEventListener( "collision" )
+	end
 
 
 -- hide: kutsutaan kun näkyvä scene halutaan piilottaa.

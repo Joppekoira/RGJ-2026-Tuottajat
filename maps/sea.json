@@ -140,6 +140,11 @@
                          "name":"bodyType",
                          "type":"string",
                          "value":"static"
+                        }, 
+                        {
+                         "name":"isEnemy",
+                         "type":"bool",
+                         "value":true
                         }],
                  "rotation":0,
                  "type":"enemy",
@@ -158,6 +163,11 @@
                          "name":"bodyType",
                          "type":"string",
                          "value":"static"
+                        }, 
+                        {
+                         "name":"isEnemy",
+                         "type":"bool",
+                         "value":true
                         }],
                  "rotation":0,
                  "type":"enemy",
@@ -176,6 +186,11 @@
                          "name":"bodyType",
                          "type":"string",
                          "value":"static"
+                        }, 
+                        {
+                         "name":"isEnemy",
+                         "type":"bool",
+                         "value":true
                         }, 
                         {
                          "name":"isSensor",
@@ -199,6 +214,11 @@
                          "name":"bodyType",
                          "type":"string",
                          "value":"static"
+                        }, 
+                        {
+                         "name":"isEnemy",
+                         "type":"bool",
+                         "value":true
                         }],
                  "rotation":0,
                  "type":"enemy",
