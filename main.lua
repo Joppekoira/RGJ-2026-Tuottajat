@@ -18,6 +18,7 @@ math.randomseed( os.time() )
 -- Ladataan userdata tiedosto, jossa on käyttäjän asetukset:
 local loadsave = require( "scripts.loadsave" )
 local userdata = loadsave.load( "userdata.json" )
+local teamName = "Tuottajat"
 
 -- Jos userdataa ei löydy, niin luodaan se:
 if not userdata then
