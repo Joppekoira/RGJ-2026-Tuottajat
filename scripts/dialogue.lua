@@ -273,8 +273,8 @@ function dialogue.handleKey( action, phase )
 			showCurrentLine()
 		elseif #choiceTargets > 0 then
 			renderNode( choiceTargets[selectedChoice] )
-		elseif command[1] == "changeDark" then
-			state.darkTrigger = true
+		--elseif command[1] == "changeDark" then
+		--	state.darkTrigger = true
 		else
 			dialogue.close()
 		end
