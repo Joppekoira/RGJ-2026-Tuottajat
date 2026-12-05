@@ -123,6 +123,7 @@ end
 -- controls kutsuu tätä joka framella ja antaa normalisoidun liikevektorin.
 -- Välitetään vektori pelaajahahmolle, joka hoitaa varsinaisen liikkeen.
 local function onMovementEvent( directionX, directionY )
+
 	-- Keskustelun tai repun ollessa auki hahmo ei liiku, vaan pysähtyy paikoilleen.
 	if dialogue.isOpen() or inventoryPanel.isOpen() then
 		if player and player.stop then
@@ -131,8 +132,8 @@ local function onMovementEvent( directionX, directionY )
 		return
 	end
 
-	if player and player.move then
-		player:move( directionX, directionY )
+	if player and player.move and system.getTimer() >= knockbackUntil then
+		player:move(directionX, directionY)
 	end
 
 	-- Järjestetään game-layerin objektit niin, että ruudulla alempana oleva objekti
@@ -510,11 +511,18 @@ function scene:show( event )
 		end
 	end
 
+	local function lightToDark()
+		dialogue.open( "treasure", dialogueGroup )
+	end
+
 	local function onHeroCollision( self, event )
 		if event.phase == "began" and event.other.isEnemy then
 			hurtHero( event.other )
 		end
-	end
+		if event.phase == "began" and event.other.isTreasure then
+			lightToDark()
+		end
+		end
 	player.collision = onHeroCollision
 	player:addEventListener( "collision" )
 	end

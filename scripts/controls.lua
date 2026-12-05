@@ -20,10 +20,22 @@ end
 local function monitorMovement()
 	local vx, vy = 0, 0
 	local rad = math.rad(rot)
-	if isPressed["left"] and rot > -180 then rot = rot - 1 end
-	if isPressed["left"] and rot == -180 then rot = 180 end
-	if isPressed["right"] and rot < 180 then rot = rot + 1 end
-	if isPressed["right"] and rot == 180 then rot = -180 end
+	if isPressed["left"] and rot > -180 then 
+		rot = rot - 1
+		--hero.sprite:rotate(-1)
+	end
+	if isPressed["left"] and rot == -180 then 
+		rot = 180
+		--hero.sprite:rotate(-1)
+	end
+	if isPressed["right"] and rot < 180 then 
+		rot = rot + 1
+		--hero.sprite:rotate(1)
+	end
+	if isPressed["right"] and rot == 180 then 
+		rot = -180
+		--hero.sprite:rotate(1)
+	end
 	if isPressed["up"] then vx, vy =  math.sin(rad), -math.cos(rad) end
 	if isPressed["down"] then vx, vy =  -math.sin(rad), math.cos(rad) end
 

@@ -1,0 +1,40 @@
+name: Deploy to GitHub Pages
+
+# Publishes the web/ folder as the repository's GitHub Pages site whenever a push to main changes it.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "web/**"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Pages deploys must not overlap, and a running deploy must never be cancelled.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

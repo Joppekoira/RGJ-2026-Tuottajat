@@ -11,6 +11,8 @@ local dialogue = {}
 
 local weaver = require( "scripts.spyricStoryWeaver" )
 local screen = require( "scripts.screen" )
+local state = require( "scripts.state")
+local composer = require( "composer" )
 
 --------------------------------------------------------------------------------------
 -- Muuttujat
@@ -271,6 +273,8 @@ function dialogue.handleKey( action, phase )
 			showCurrentLine()
 		elseif #choiceTargets > 0 then
 			renderNode( choiceTargets[selectedChoice] )
+		elseif command[1] == "changeDark" then
+			state.darkTrigger = true
 		else
 			dialogue.close()
 		end

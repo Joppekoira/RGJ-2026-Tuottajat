@@ -1,2 +1,8 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Solar2D HTML5 build files and images
+*.bin binary
+*.data binary
+*.wasm binary
+*.png binary
+*.ico binary

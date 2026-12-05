@@ -3,6 +3,14 @@
 		"title": "intro",
 		"body": "This map tells us we're about to find treasure!"
 	},
+		{
+		"title": "treasure",
+		"body": "We found the treasure!\n... WHAT'S HAPPENING?\n<<changeDark>>"
+	},
+	{
+		"title": "treasure2",
+		"body": "... WHAT'S HAPPENING?"
+	},
 	{
 		"title": "variables",
 		"tags": "options",
