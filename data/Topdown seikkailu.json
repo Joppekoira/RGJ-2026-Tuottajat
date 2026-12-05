@@ -5,7 +5,7 @@
 	},
 		{
 		"title": "treasure",
-		"body": "We found the treasure!\n... WHAT'S HAPPENING?\n<<changeDark>>"
+		"body": "<<changeDark>>\nWe found the treasure!\n... WHAT'S HAPPENING?"
 	},
 	{
 		"title": "treasure2",

@@ -76,10 +76,11 @@ local knockbackUntil = 0
 local invulnerableUntil = 0
 local lifeBar
 local sceneGroup
-
+local darkOverlay
 --------------------------------------------------------------------------------------
 -- Muut funktiot:
 --------------------------------------------------------------------------------------
+
 
 local function updateLife()
 	display.remove(lifeBar)
@@ -94,6 +95,8 @@ local function onDialogueCommand( command )
 		inventory.add( "note" )
 	elseif command[1] == "toimitaViesti" then
 		inventory.remove( "note" )
+	elseif command[1] == "changeDark" then
+		darkOverlay.isVisible = true
 	end
 end
 
@@ -238,7 +241,8 @@ local function onKeyEvent( action, phase )
 				-- ääniefekti, jotta vuorovaikutus näkyy ja kuuluu.
 
 				--Highjackätään tämä funktio ampumiselle. Kokeillaan, saadaanko vastustajat häviämään
-				target.isVisible = false
+				--target.isVisible = false
+				--Ei highjäckättykään
 
 				if player.stop then
 					player:stop()
@@ -439,6 +443,11 @@ function scene:create( event )
 	-- Lisätään kartta scenen ryhmään, jotta se piirtyy ruudulle.
 	sceneGroup:insert( map )
 
+	darkOverlay = display.newRect(sceneGroup, display.contentCenterX, display.contentCenterY, display.actualContentWidth, display.actualContentHeight)
+	darkOverlay:setFillColor(0)
+	darkOverlay.alpha = 0.9
+	darkOverlay.isVisible = false
+
 	-- Luodaan ohjausvinkit ruudun alakulmaan. Ne ovat scene-ryhmässä, joten ne
 	-- pysyvät paikallaan eivätkä liiku kameran mukana.
 	hints.create( sceneGroup )
@@ -457,6 +466,9 @@ function scene:show( event )
 
 	elseif ( phase == "did" ) then
 		-- Ajetaan heti kun scene näkyy pelaajalle.
+
+		--if state.darkTrigger == true then
+		--end
 
 		--elämämittarin päivitys
 		updateLife()
@@ -512,7 +524,7 @@ function scene:show( event )
 	end
 
 	local function lightToDark()
-		dialogue.open( "treasure", dialogueGroup )
+		dialogue.open( "treasure", dialogueGroup, onDialogueCommand )
 	end
 
 	local function onHeroCollision( self, event )
