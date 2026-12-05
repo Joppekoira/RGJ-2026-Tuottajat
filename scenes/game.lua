@@ -122,11 +122,19 @@ local function saveGame()
 	dialogue.save()
 end
 
+local function updateLight()
+if not darkOverlay or not player then 
+	return 
+end
+local X, Y = player:localToContent(0,0)
+darkOverlay.maskX = X
+darkOverlay.maskY = Y
+end
 
 -- controls kutsuu tätä joka framella ja antaa normalisoidun liikevektorin.
 -- Välitetään vektori pelaajahahmolle, joka hoitaa varsinaisen liikkeen.
 local function onMovementEvent( directionX, directionY )
-
+	updateLight()
 	-- Keskustelun tai repun ollessa auki hahmo ei liiku, vaan pysähtyy paikoilleen.
 	if dialogue.isOpen() or inventoryPanel.isOpen() then
 		if player and player.stop then
@@ -445,8 +453,13 @@ function scene:create( event )
 
 	darkOverlay = display.newRect(sceneGroup, display.contentCenterX, display.contentCenterY, display.actualContentWidth, display.actualContentHeight)
 	darkOverlay:setFillColor(0)
-	darkOverlay.alpha = 0.9
+	darkOverlay.alpha = 0.97
 	darkOverlay.isVisible = false
+
+	local mask = graphics.newMask("assets/img/filterCircle.png")
+	darkOverlay:setMask(mask)
+	darkOverlay.maskScaleX = 1
+	darkOverlay.maskScaleY = 1
 
 	-- Luodaan ohjausvinkit ruudun alakulmaan. Ne ovat scene-ryhmässä, joten ne
 	-- pysyvät paikallaan eivätkä liiku kameran mukana.

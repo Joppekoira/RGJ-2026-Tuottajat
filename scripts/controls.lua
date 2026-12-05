@@ -8,7 +8,7 @@ local isPressed = {}
 
 local loadsave = require( "scripts.loadsave" )
 local key = {}
-local rot = 0
+local state = require("scripts.state")
 
 for action, keyName in pairs( loadsave.userdata.controls ) do
 	for i = 1, #keyName do
@@ -19,21 +19,21 @@ end
 
 local function monitorMovement()
 	local vx, vy = 0, 0
-	local rad = math.rad(rot)
-	if isPressed["left"] and rot > -180 then 
-		rot = rot - 1
+	local rad = math.rad(state.rot)
+	if isPressed["left"] and state.rot > -180 then 
+		state.rot = state.rot - 1
 		--hero.sprite:rotate(-1)
 	end
-	if isPressed["left"] and rot == -180 then 
-		rot = 180
+	if isPressed["left"] and state.rot == -180 then 
+		state.rot = 180
 		--hero.sprite:rotate(-1)
 	end
-	if isPressed["right"] and rot < 180 then 
-		rot = rot + 1
+	if isPressed["right"] and state.rot < 180 then 
+		state.rot = state.rot + 1
 		--hero.sprite:rotate(1)
 	end
-	if isPressed["right"] and rot == 180 then 
-		rot = -180
+	if isPressed["right"] and state.rot == 180 then 
+		state.rot = -180
 		--hero.sprite:rotate(1)
 	end
 	if isPressed["up"] then vx, vy =  math.sin(rad), -math.cos(rad) end
