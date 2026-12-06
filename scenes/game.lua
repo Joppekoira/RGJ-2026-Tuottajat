@@ -634,6 +634,7 @@ function scene:show( event )
 		if event.phase == "began" and event.other.isStarttisaari then
 			if state.darkTrigger == true then
 				audio.play(homeSound)
+				menuReturn = true
 				dialogue.open("ending", dialogueGroup)
 			end
 		end
