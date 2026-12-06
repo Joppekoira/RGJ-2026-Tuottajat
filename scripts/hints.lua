@@ -30,18 +30,18 @@ local margin = 12
 local keyDisplayNames = {
 	escape = "Esc",
 	space = "Space",
-	up = "Arrows",
-	down = "Arrows",
-	left = "Arrows",
-	right = "Arrows",
+	up = "Up",
+	down = "Down",
+	left = "Left",
+	right = "Right",
 }
 
 -- Vinkkirivit. Jokainen rivi kokoaa yhden toiminnon näppäimet ja englanninkielisen
 -- selitteen. Rivejä lisätään sitä mukaa kun peliin tulee uusia toimintoja.
 local rows = {
-	{ actions = { "up", "left", "down", "right" }, label = "Move" },
-	{ actions = { "interact" }, label = "Talk" },
-	{ actions = { "inventory" }, label = "Inventory" },
+	{ actions = { "up", "down" }, label = "Movew" },
+	{ actions = { "left", "right" }, label = "Turn course" },
+	{ actions = { "inventory" }, label = "Map" },
 	{ actions = { "menu" }, label = "Save and exit" },
 }
 
