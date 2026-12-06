@@ -9,8 +9,7 @@ local music = {}
 
 -- Ladataan molemmat raidat streamina, jotta ne eivät varaa paljon muistia kerralla.
 local tracks = {
-	outdoors = audio.loadStream( "assets/audio/outdoors.mp3" ),
-	indoors = audio.loadStream( "assets/audio/indoors.mp3" ),
+	outdoors = audio.loadStream( "assets/audio/merikutsuuu2.ogg" ),
 }
 
 -- Jaetaan kartat ympäristöihin: ulkona soi outdoors-raita, sisällä indoors-raita.

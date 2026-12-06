@@ -32,6 +32,7 @@ local loadsave = require( "scripts.loadsave" )
 -- sfx soittaa ääniefektit ja music hoitaa ulko- ja sisätilan taustamusiikin.
 local sfx = require( "scripts.sfx" )
 local music = require( "scripts.music" )
+local audio = require("audio")
 
 -- hints näyttää pelin ohjausvinkit ruudun alakulmassa.
 local hints = require( "scripts.hints" )
@@ -78,6 +79,9 @@ local lifeBar
 local sceneGroup
 local darkOverlay
 local menuReturn = false
+local treasureSound
+local homeSound
+local failSound
 --------------------------------------------------------------------------------------
 -- Muut funktiot:
 --------------------------------------------------------------------------------------
@@ -546,8 +550,9 @@ function scene:show( event )
 	elseif ( phase == "did" ) then
 		-- Ajetaan heti kun scene näkyy pelaajalle.
 
-		--if state.darkTrigger == true then
-		--end
+		treasureSound = audio.loadSound("assets/audio/yaarre.wav")
+		homeSound = audio.loadSound("assets/audio/Suksess.wav")
+		failSound = audio.loadSound("assets/audio/tiidyy0.wav")
 
 		--elämämittarin päivitys
 		updateLife()
@@ -600,6 +605,7 @@ function scene:show( event )
 
 		if state.lifePoints <= 0 then
 			menuReturn = true
+			audio.play(failSound)
 			if inventoryPanel.isOpen() then inventoryPanel.close() end
 			if player and player.stop then player:stop() end
 			dialogue.open( "gameover", dialogueGroup )
@@ -619,10 +625,12 @@ function scene:show( event )
 			hurtHero( event.other )
 		end
 		if event.phase == "began" and event.other.isTreasure and state.darkTrigger == false then
+			audio.play(treasureSound)
 			lightToDark()
 		end
 		if event.phase == "began" and event.other.isStarttisaari then
 			if state.darkTrigger == true then
+				audio.play(homeSound)
 				dialogue.open("ending", dialogueGroup)
 			end
 		end
