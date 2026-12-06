@@ -39,7 +39,7 @@ local keyDisplayNames = {
 -- Vinkkirivit. Jokainen rivi kokoaa yhden toiminnon näppäimet ja englanninkielisen
 -- selitteen. Rivejä lisätään sitä mukaa kun peliin tulee uusia toimintoja.
 local rows = {
-	{ actions = { "up", "down" }, label = "Movew" },
+	{ actions = { "up", "down" }, label = "Move" },
 	{ actions = { "left", "right" }, label = "Turn course" },
 	{ actions = { "inventory" }, label = "Map" },
 	{ actions = { "menu" }, label = "Quit" },

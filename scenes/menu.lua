@@ -89,7 +89,7 @@ function scene:create( event )
 	local hasSave = loadsave.load( saveFile ) ~= nil
 
 	-- Neljä nappia mahtuu ruudulle, kun aloitamme hieman ylempää kuin kolmella napilla.
-	local firstButtonY = hasSave and 150 or 210
+	local firstButtonY = hasSave and 80 or 140
 
 
 	-- Luodaan menun napit. Play aloittaa aina uuden pelin.

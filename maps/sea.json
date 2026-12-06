@@ -247,6 +247,17 @@
                  "width":32,
                  "x":2740,
                  "y":440
+                }, 
+                {
+                 "height":0,
+                 "id":962,
+                 "name":"",
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":-504,
+                 "y":164
                 }],
          "offsetx":1.33333333333331,
          "offsety":13.3333333333333,
@@ -7106,7 +7117,7 @@
          "y":0
         }],
  "nextlayerid":7,
- "nextobjectid":962,
+ "nextobjectid":963,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.2",

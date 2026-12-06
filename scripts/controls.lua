@@ -36,8 +36,8 @@ local function monitorMovement()
 		state.rot = -180
 		--hero.sprite:rotate(1)
 	end
-	if isPressed["up"] then vx, vy =  math.sin(rad), -math.cos(rad) end
-	if isPressed["down"] then vx, vy =  -math.sin(rad), math.cos(rad) end
+	if isPressed["up"] then vx, vy =  (math.sin(rad)) / 2, (-math.cos(rad)) / 2 end
+	if isPressed["down"] then vx, vy =  (-math.sin(rad)) / 2, (math.cos(rad)) / 2 end
 
 	-- Normalisoidaan liikevektori, jotta hahmo ei liiku vinottain nopeammin
 	-- kuin suoraan. Ilman tätä vinon suunnan pituus olisi noin 1.41.
