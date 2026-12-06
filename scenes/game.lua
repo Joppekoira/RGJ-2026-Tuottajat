@@ -537,6 +537,7 @@ function scene:show( event )
 	end
 
 	local function lightToDark()
+		state.darkTrigger = true
 		dialogue.open( "treasure", dialogueGroup, onDialogueCommand )
 	end
 
@@ -544,8 +545,13 @@ function scene:show( event )
 		if event.phase == "began" and event.other.isEnemy then
 			hurtHero( event.other )
 		end
-		if event.phase == "began" and event.other.isTreasure then
+		if event.phase == "began" and event.other.isTreasure and state.darkTrigger == false then
 			lightToDark()
+		end
+		if event.phase == "began" and event.other.isStarttisaari then
+			if state.darkTrigger == true then
+				dialogue.open("ending", dialogueGroup)
+			end
 		end
 		end
 	player.collision = onHeroCollision

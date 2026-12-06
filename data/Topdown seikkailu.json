@@ -12,6 +12,10 @@
 		"body": "... WHAT'S HAPPENING?"
 	},
 	{
+		"title": "ending",
+		"body": "Aye mates, We have made it through the treacherous sea and returned safely home!"
+	},
+	{
 		"title": "variables",
 		"tags": "options",
 		"body": "{ \"quest\": 0 }"
