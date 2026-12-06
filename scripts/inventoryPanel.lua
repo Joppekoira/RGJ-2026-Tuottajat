@@ -19,7 +19,7 @@ local items = require( "data.items" )
 --------------------------------------------------------------------------------------
 -- Muuttujat
 
-local font = "assets/fonts/munro.ttf"
+local font = "assets/fonts/Oldenburg-Regular.ttf"
 
 -- Ruudukon mitat. Paneelin koko lasketaan näistä, joten yhden arvon muuttaminen
 -- pitää paneelin edelleen suhteessa oikein.

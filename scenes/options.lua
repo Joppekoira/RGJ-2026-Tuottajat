@@ -182,7 +182,7 @@ function scene:create( event )
 			labelColor = { default={ 0.9 }, over={ 1 } },
 			onEvent = buttonEvent,
 			fontSize = 40,
-			font = "assets/fonts/munro.ttf",
+			font = "assets/fonts/Oldenburg-Regular.ttf",
 			shape = "rect",
 			fillColor = { default={ 0, 0.7 }, over={ 0, 0.9 } },
 			isEnabled = false,

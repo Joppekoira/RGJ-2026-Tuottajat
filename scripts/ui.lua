@@ -16,7 +16,7 @@ function ui.newTitle( params )
 		text = params.text,
 		x = 0,
 		y = 0,
-		font = "assets/fonts/munro.ttf",
+		font = "assets/fonts/Oldenburg-Regular.ttf",
 		fontSize = params.fontSize,
 		align = params.align
 	})
@@ -32,7 +32,7 @@ function ui.newTitle( params )
 		text = params.text,
 		x = 2,
 		y = 2,
-		font = "assets/fonts/munro.ttf",
+		font = "assets/fonts/Oldenburg-Regular.ttf",
 		fontSize = params.fontSize,
 		align = params.align
 	})

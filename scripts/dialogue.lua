@@ -28,7 +28,7 @@ local storySource = "data/Topdown seikkailu.json"
 local saveFile = "weaverSave.json"
 
 -- Käytetty fontti ja tekstikoot.
-local font = "assets/fonts/munro.ttf"
+local font = "assets/fonts/Oldenburg-Regular.ttf"
 local textSize = 16
 
 -- Korostetun ja tavallisen vaihtoehdon väri.

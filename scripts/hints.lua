@@ -19,7 +19,7 @@ local defaultSettings = require( "data.defaultSettings" )
 -- Forward declarations & variables
 
 -- Vinkkilaatikon ulkoasu.
-local font = "assets/fonts/munro.ttf"
+local font = "assets/fonts/Oldenburg-Regular.ttf"
 local fontSize = 12
 local padding = 10
 local margin = 6
