@@ -29,7 +29,7 @@ local saveFile = "weaverSave.json"
 
 -- Käytetty fontti ja tekstikoot.
 local font = "assets/fonts/munro.ttf"
-local textSize = 24
+local textSize = 16
 
 -- Korostetun ja tavallisen vaihtoehdon väri.
 local colorNormal = { 0.7, 0.7, 0.7 }
