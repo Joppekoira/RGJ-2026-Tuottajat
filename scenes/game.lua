@@ -512,7 +512,7 @@ function scene:create( event )
 
 	darkOverlay = display.newRect(sceneGroup, display.contentCenterX, display.contentCenterY, display.actualContentWidth, display.actualContentHeight)
 	darkOverlay:setFillColor(0)
-	darkOverlay.alpha = 0.97
+	darkOverlay.alpha = 0.99
 	darkOverlay.isVisible = false
 
 	local mask = graphics.newMask("assets/img/filterCircle.png")

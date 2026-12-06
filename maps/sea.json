@@ -6301,11 +6301,6 @@
                  "name":"",
                  "properties":[
                         {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
-                        {
                          "name":"isTentacle",
                          "type":"bool",
                          "value":true
@@ -6323,11 +6318,6 @@
                  "id":918,
                  "name":"",
                  "properties":[
-                        {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
                         {
                          "name":"isTentacle",
                          "type":"bool",
@@ -6347,11 +6337,6 @@
                  "name":"",
                  "properties":[
                         {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
-                        {
                          "name":"isTentacle",
                          "type":"bool",
                          "value":true
@@ -6369,11 +6354,6 @@
                  "id":920,
                  "name":"",
                  "properties":[
-                        {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
                         {
                          "name":"isTentacle",
                          "type":"bool",
@@ -6393,11 +6373,6 @@
                  "name":"",
                  "properties":[
                         {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
-                        {
                          "name":"isTentacle",
                          "type":"bool",
                          "value":true
@@ -6415,11 +6390,6 @@
                  "id":922,
                  "name":"",
                  "properties":[
-                        {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
                         {
                          "name":"isTentacle",
                          "type":"bool",
@@ -6439,11 +6409,6 @@
                  "name":"",
                  "properties":[
                         {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
-                        {
                          "name":"isTentacle",
                          "type":"bool",
                          "value":true
@@ -6461,11 +6426,6 @@
                  "id":924,
                  "name":"",
                  "properties":[
-                        {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
                         {
                          "name":"isTentacle",
                          "type":"bool",
@@ -6485,11 +6445,6 @@
                  "name":"",
                  "properties":[
                         {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
-                        {
                          "name":"isTentacle",
                          "type":"bool",
                          "value":true
@@ -6507,11 +6462,6 @@
                  "id":926,
                  "name":"",
                  "properties":[
-                        {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
                         {
                          "name":"isTentacle",
                          "type":"bool",
@@ -6531,11 +6481,6 @@
                  "name":"",
                  "properties":[
                         {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
-                        {
                          "name":"isTentacle",
                          "type":"bool",
                          "value":true
@@ -6553,11 +6498,6 @@
                  "id":928,
                  "name":"",
                  "properties":[
-                        {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
                         {
                          "name":"isTentacle",
                          "type":"bool",
@@ -6577,11 +6517,6 @@
                  "name":"",
                  "properties":[
                         {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
-                        {
                          "name":"isTentacle",
                          "type":"bool",
                          "value":true
@@ -6599,11 +6534,6 @@
                  "id":930,
                  "name":"",
                  "properties":[
-                        {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
                         {
                          "name":"isTentacle",
                          "type":"bool",
@@ -6623,11 +6553,6 @@
                  "name":"",
                  "properties":[
                         {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
-                        {
                          "name":"isTentacle",
                          "type":"bool",
                          "value":true
@@ -6645,11 +6570,6 @@
                  "id":932,
                  "name":"",
                  "properties":[
-                        {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
                         {
                          "name":"isTentacle",
                          "type":"bool",
@@ -6669,11 +6589,6 @@
                  "name":"",
                  "properties":[
                         {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
-                        {
                          "name":"isTentacle",
                          "type":"bool",
                          "value":true
@@ -6691,11 +6606,6 @@
                  "id":934,
                  "name":"",
                  "properties":[
-                        {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
                         {
                          "name":"isTentacle",
                          "type":"bool",
@@ -6715,11 +6625,6 @@
                  "name":"",
                  "properties":[
                         {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
-                        {
                          "name":"isTentacle",
                          "type":"bool",
                          "value":true
@@ -6738,11 +6643,6 @@
                  "name":"",
                  "properties":[
                         {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
-                        {
                          "name":"isTentacle",
                          "type":"bool",
                          "value":true
@@ -6760,11 +6660,6 @@
                  "id":937,
                  "name":"",
                  "properties":[
-                        {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
                         {
                          "name":"isTentacle",
                          "type":"bool",
@@ -6795,11 +6690,6 @@
                  "name":"Dumbomustekala",
                  "properties":[
                         {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
-                        {
                          "name":"isTentacle",
                          "type":"bool",
                          "value":true
@@ -6817,11 +6707,6 @@
                  "id":940,
                  "name":"Dumbomustekala",
                  "properties":[
-                        {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
                         {
                          "name":"isTentacle",
                          "type":"bool",
@@ -6841,11 +6726,6 @@
                  "name":"Dumbomustekala",
                  "properties":[
                         {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
-                        {
                          "name":"isTentacle",
                          "type":"bool",
                          "value":true
@@ -6863,11 +6743,6 @@
                  "id":942,
                  "name":"Dumbomustekala",
                  "properties":[
-                        {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
                         {
                          "name":"isTentacle",
                          "type":"bool",
@@ -6887,11 +6762,6 @@
                  "name":"Dumbomustekala",
                  "properties":[
                         {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
-                        {
                          "name":"isTentacle",
                          "type":"bool",
                          "value":true
@@ -6909,11 +6779,6 @@
                  "id":944,
                  "name":"Dumbomustekala",
                  "properties":[
-                        {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
                         {
                          "name":"isTentacle",
                          "type":"bool",
@@ -6933,11 +6798,6 @@
                  "name":"Dumbomustekala",
                  "properties":[
                         {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
-                        {
                          "name":"isTentacle",
                          "type":"bool",
                          "value":true
@@ -6955,11 +6815,6 @@
                  "id":946,
                  "name":"Dumbomustekala",
                  "properties":[
-                        {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
                         {
                          "name":"isTentacle",
                          "type":"bool",
@@ -6979,11 +6834,6 @@
                  "name":"Dumbomustekala",
                  "properties":[
                         {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
-                        {
                          "name":"isTentacle",
                          "type":"bool",
                          "value":true
@@ -7001,11 +6851,6 @@
                  "id":948,
                  "name":"Dumbomustekala",
                  "properties":[
-                        {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
                         {
                          "name":"isTentacle",
                          "type":"bool",
@@ -7025,11 +6870,6 @@
                  "name":"Dumbomustekala",
                  "properties":[
                         {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
-                        {
                          "name":"isTentacle",
                          "type":"bool",
                          "value":true
@@ -7047,11 +6887,6 @@
                  "id":950,
                  "name":"Dumbomustekala",
                  "properties":[
-                        {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
                         {
                          "name":"isTentacle",
                          "type":"bool",
@@ -7071,11 +6906,6 @@
                  "name":"Dumbomustekala",
                  "properties":[
                         {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
-                        {
                          "name":"isTentacle",
                          "type":"bool",
                          "value":true
@@ -7093,11 +6923,6 @@
                  "id":952,
                  "name":"Dumbomustekala",
                  "properties":[
-                        {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
                         {
                          "name":"isTentacle",
                          "type":"bool",
@@ -7117,11 +6942,6 @@
                  "name":"Dumbomustekala",
                  "properties":[
                         {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
-                        {
                          "name":"isTentacle",
                          "type":"bool",
                          "value":true
@@ -7139,11 +6959,6 @@
                  "id":954,
                  "name":"Dumbomustekala",
                  "properties":[
-                        {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
                         {
                          "name":"isTentacle",
                          "type":"bool",
@@ -7163,11 +6978,6 @@
                  "name":"Dumbomustekala",
                  "properties":[
                         {
-                         "name":"bodyType",
-                         "type":"string",
-                         "value":"nil"
-                        }, 
-                        {
                          "name":"isTentacle",
                          "type":"bool",
                          "value":true
@@ -7178,6 +6988,18 @@
                  "width":45,
                  "x":1052.16666666667,
                  "y":261.5
+                }, 
+                {
+                 "gid":8,
+                 "height":45,
+                 "id":956,
+                 "name":"",
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":45,
+                 "x":3260.66666666667,
+                 "y":464.333333333333
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -7186,7 +7008,7 @@
          "y":0
         }],
  "nextlayerid":6,
- "nextobjectid":956,
+ "nextobjectid":957,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.2",
