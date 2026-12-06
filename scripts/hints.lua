@@ -20,9 +20,9 @@ local defaultSettings = require( "data.defaultSettings" )
 
 -- Vinkkilaatikon ulkoasu.
 local font = "assets/fonts/munro.ttf"
-local fontSize = 16
+local fontSize = 12
 local padding = 10
-local margin = 12
+local margin = 6
 
 -- Näppäinten näyttönimet. Sidonta käyttää Solar2D:n näppäinnimiä (esim. "escape"),
 -- jotka muunnetaan tässä pelaajalle selkeämpään muotoon. Nuolinäppäimet niputetaan

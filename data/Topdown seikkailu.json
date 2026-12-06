@@ -1,7 +1,7 @@
 [
 	{
 		"title": "intro",
-		"body": "Yargh, pirate!\nYou and your loyal crew just found an old map that could lead you to Captain Kidd's lost treasure.\nThe legend says that the treasure consists of two hundred gold bars and many times as many doubloons so of course you made a plan to find it\nIt's time to sail across the sea!\nBut beware, there are so many obstacles! Try to stay safe and you might become richer than you ever dreamed of."
+		"body": "Yargh, pirate!                                                                                                                                                 Press space to continue...\nYou and your loyal crew just found an old map that could lead you to Captain Kidd's lost treasure.\nThe legend says that the treasure consists of two hundred gold bars and many times as many doubloons so of course you made a plan to find it\nIt's time to sail across the sea!\nBut beware, there are so many obstacles! Try to stay safe and you might become richer than you ever dreamed of."
 	},
 		{
 		"title": "treasure",
@@ -13,6 +13,6 @@
 	},
 	{
 		"title": "gameover",
-		"body": "Oh no. This isn't your day, pirate\nYour ship just sank and all of you and all of your crew members are dead\nBecause of the curse, you are now sailing along the seas as ghost pirates, until one day your souls are free again. The Davy Jones' locker is where ye now belong.\nBetter luck next time!"
+		"body": "Oh no. This isn't your day, pirate\nYour ship just sank and all of you and all of your crew members are dead\nBecause of the curse, you are now sailing along the seas as ghost pirates, until one day your souls are free again\nThe Davy Jones' locker is where ye now belong.\nBetter luck next time!"
 	}
 ]

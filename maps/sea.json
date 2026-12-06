@@ -258,6 +258,28 @@
                  "width":0,
                  "x":-504,
                  "y":164
+                }, 
+                {
+                 "height":0,
+                 "id":963,
+                 "name":"",
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1069.33333333333,
+                 "y":2437.33333333333
+                }, 
+                {
+                 "height":0,
+                 "id":964,
+                 "name":"",
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":-517.333333333333,
+                 "y":820
                 }],
          "offsetx":1.33333333333331,
          "offsety":13.3333333333333,
@@ -7117,7 +7139,7 @@
          "y":0
         }],
  "nextlayerid":7,
- "nextobjectid":963,
+ "nextobjectid":965,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.2",

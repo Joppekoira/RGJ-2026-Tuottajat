@@ -77,7 +77,7 @@ function scene:create( event )
 
 	local title = ui.newTitle({
 		parent = sceneGroup,
-		text = "top-down",
+		text = "Pirate's Booty",
 		fontSize = 48,
 		rgb = { 1, 1, 1 },
 	})
@@ -89,7 +89,7 @@ function scene:create( event )
 	local hasSave = loadsave.load( saveFile ) ~= nil
 
 	-- Neljä nappia mahtuu ruudulle, kun aloitamme hieman ylempää kuin kolmella napilla.
-	local firstButtonY = hasSave and 80 or 140
+	local firstButtonY = hasSave and 70 or 120
 
 
 	-- Luodaan menun napit. Play aloittaa aina uuden pelin.
@@ -102,7 +102,7 @@ function scene:create( event )
 			labelAlign = "center",
 			labelColor = { default={ 0.9 }, over={ 1 } },
 			onEvent = menuListener,
-			fontSize = 48,
+			fontSize = 36,
 			font = "assets/fonts/munro.ttf",
 			shape = "rect",
 			fillColor = { default={ 0, 0.7 }, over={ 0, 0.9 } },
@@ -120,7 +120,7 @@ function scene:create( event )
 			labelAlign = "center",
 			labelColor = { default={ 0.9 }, over={ 1 } },
 			onEvent = menuListener,
-			fontSize = 48,
+			fontSize = 36,
 			font = "assets/fonts/munro.ttf",
 			shape = "rect",
 			fillColor = { default={ 0, 0.7 }, over={ 0, 0.9 } },
@@ -138,7 +138,7 @@ function scene:create( event )
 			labelAlign = "center",
 			labelColor = { default={ 0.9 }, over={ 1 } },
 			onEvent = menuListener,
-			fontSize = 48,
+			fontSize = 36,
 			font = "assets/fonts/munro.ttf",
 			shape = "rect",
 			fillColor = { default={ 0, 0.7 }, over={ 0, 0.9 } },
