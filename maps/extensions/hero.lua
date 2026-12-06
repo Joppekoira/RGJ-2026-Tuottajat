@@ -3,6 +3,7 @@
 -- ja antaa funktiolle Tiled-objektin. Extension poistaa sen ja rakentaa tilalle pelaajahahmon.
 
 local M = {}
+local state = require("scripts.state")
 
 --------------------------------------------------------------------------------------
 
@@ -80,13 +81,8 @@ function M.new( instance )
 		local directionY = hero.directionY or 0
 		local isMoving = directionX ~= 0 or directionY ~= 0
 
-		-- Flipataan hahmo katsomaan vasemmalle tai oikealle katsomissuunnan mukaan.
-		-- Pystysuorassa liikkeessä facingX on 0, joten sprite pysyy edellisessä käännössään.
-		if hero.facingX < 0 then
-			hero.sprite.xScale = -1
-		elseif hero.facingX > 0 then
-			hero.sprite.xScale = 1
-		end
+		--käännetään laivaa samalla kun käännös tapahtuu
+		hero.sprite.rotation = state.rot
 
 		if isMoving then
 			-- Vaihdetaan pompun asentoa tasaisin väliajoin.
