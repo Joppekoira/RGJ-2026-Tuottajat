@@ -97,6 +97,7 @@ end
 local tentacleSheet
 local dumboSheet
 local tentacleAnimation = {start = 1, count = 4, time = 600, loopCount = 0}
+local dumboAnimation = { start = 1, count = 4, time = 900, loopCount = 0 }
 local monstersActive = false
 
 local function collectMonsters(group, list)
@@ -127,23 +128,29 @@ local function activateMonsters()
 		width = 16,
 		height = 16,
 		numFrames = 4,
-		sheetContentWidth = 128,
-		sheetContentHeight = 32
+		sheetContentWidth = 64,
+		sheetContentHeight = 16
 	})
 
 	local list = collectMonsters(map, {})
 	print("Hirvioitä", #list)
 
 	for _, old in ipairs( list ) do
+			local objectName = old.name or ""
+		local isDumbo = string.lower( objectName ) == "dumbomustekala"
+		local sheet = isDumbo and dumboSheet or tentacleSheet
+		local animation = isDumbo and dumboAnimation or tentacleAnimation
+		local frameSize = isDumbo and 16 or 32
+
 		local parent = old.parent
 		local bounds = old.contentBounds
 		local cx, cy = parent:contentToLocal( ( bounds.xMin + bounds.xMax ) / 2, ( bounds.yMin + bounds.yMax ) / 2 )
 		local w, h = old.contentWidth, old.contentHeight
 
-		local tentacle = display.newSprite( parent, tentacleSheet, tentacleAnimation )
+		local tentacle = display.newSprite( parent, sheet, animation )
 		tentacle.x, tentacle.y = cx, cy
-		tentacle.xScale = w / 32
-		tentacle.yScale = h / 32
+		tentacle.xScale = w / frameSize
+		tentacle.yScale = h / frameSize
 		tentacle.isTentacle = true
 		
 		display.remove( old )
