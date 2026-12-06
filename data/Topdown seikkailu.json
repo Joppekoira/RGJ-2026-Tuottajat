@@ -5,7 +5,7 @@
 	},
 		{
 		"title": "treasure",
-		"body": "Congratulations, pirate!\nYou finally found the treasure chest. You should open it and find out what is inside of it.\nOh no, pirate. This isn't good\nBecause you opened the treasure chest, you also set free the curse of Flying Dutchman and the whole world around your ship just got murky\nAvoid the horrors lurking beneath the sea. Every one of them wants to sink you and your crew under the deep\nThe Davy Jones' locker is going to be your destiny if you don't make wise choices and stay safe."
+		"body": "<<changeDark>>Congratulations, pirate!\nYou finally found the treasure chest. You should open it and find out what is inside of it.\nOh no, pirate. This isn't good\nBecause you opened the treasure chest, you also set free the curse of Flying Dutchman and the whole world around your ship just got murky\nAvoid the horrors lurking beneath the sea. Every one of them wants to sink you and your crew under the deep\nThe Davy Jones' locker is going to be your destiny if you don't make wise choices and stay safe."
 	},
 	{
 		"title": "ending",

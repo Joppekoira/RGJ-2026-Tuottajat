@@ -354,6 +354,7 @@ end
 function scene:create( event )
 	sceneGroup = self.view
 	menuReturn = false
+	state.darkTrigger = false
 
 	-- Keskusteluikkunat piirretään scene-ryhmään, joka pysyy paikallaan ruudulla.
 	dialogueGroup = sceneGroup
@@ -625,8 +626,8 @@ function scene:show( event )
 			hurtHero( event.other )
 		end
 		if event.phase == "began" and event.other.isTreasure and state.darkTrigger == false then
-			audio.play(treasureSound)
 			lightToDark()
+			audio.play(treasureSound)
 		end
 		if event.phase == "began" and event.other.isStarttisaari then
 			if state.darkTrigger == true then
