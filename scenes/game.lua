@@ -82,6 +82,7 @@ local menuReturn = false
 local treasureSound
 local homeSound
 local failSound
+local hitSound
 --------------------------------------------------------------------------------------
 -- Muut funktiot:
 --------------------------------------------------------------------------------------
@@ -554,6 +555,7 @@ function scene:show( event )
 		treasureSound = audio.loadSound("assets/audio/yaarre.wav")
 		homeSound = audio.loadSound("assets/audio/Suksess.wav")
 		failSound = audio.loadSound("assets/audio/tiidyy0.wav")
+		hitSound = audio.loadSound("assets/audio/crack.wav")
 
 		--elämämittarin päivitys
 		updateLife()
@@ -580,7 +582,7 @@ function scene:show( event )
 		if menuReturn == true then return end
 		local now = system.getTimer()
 		if now < invulnerableUntil then return end
-
+		audio.play(hitSound)
 		state.lifePoints = state.lifePoints - 1
 		updateLife()
 
