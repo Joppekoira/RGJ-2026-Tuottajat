@@ -41,7 +41,7 @@ local keyDisplayNames = {
 local rows = {
 	{ actions = { "up", "down" }, label = "Move" },
 	{ actions = { "left", "right" }, label = "Turn course" },
-	{ actions = { "inventory" }, label = "Map" },
+--	{ actions = { "inventory" }, label = "Map" },
 	{ actions = { "menu" }, label = "Quit" },
 }
 
