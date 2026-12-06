@@ -86,8 +86,66 @@ local function updateLife()
 	display.remove(lifeBar)
 	lifeBar = display.newRect(sceneGroup, 20, 20, state.lifePoints*10, 10)
 	lifeBar:setFillColor(1, 0, 0)
-	end
+end
 
+local tentacleSheet
+local dumboSheet
+local tentacleAnimation = {start = 1, count = 4, time = 600, loopCount = 0}
+local monstersActive = false
+
+local function collectMonsters(group, list)
+	for i = 1, group.numChildren do
+		local child = group[i]
+		if child.isTentacle then
+			list[#list + 1] = child
+		elseif child.numChildren then
+			collectMonsters(child, list)
+		end
+	end
+	return list
+end
+
+local function activateMonsters()
+	if monstersActive then return end
+	monstersActive = true
+
+	tentacleSheet = graphics.newImageSheet("assets/tilesets/monsterSheet.png", {
+		width = 32,
+		height = 32,
+		numFrames = 4,
+		sheetContentWidth = 128,
+		sheetContentHeight = 32
+	})
+
+	dumboSheet = graphics.newImageSheet("assets/tilesets/dumbomustekalaSheet.png", {
+		width = 16,
+		height = 16,
+		numFrames = 4,
+		sheetContentWidth = 128,
+		sheetContentHeight = 32
+	})
+
+	local list = collectMonsters(map, {})
+	print("Hirvioitä", #list)
+
+	for _, old in ipairs( list ) do
+		local parent = old.parent
+		local bounds = old.contentBounds
+		local cx, cy = parent:contentToLocal( ( bounds.xMin + bounds.xMax ) / 2, ( bounds.yMin + bounds.yMax ) / 2 )
+		local w, h = old.contentWidth, old.contentHeight
+
+		local tentacle = display.newSprite( parent, tentacleSheet, tentacleAnimation )
+		tentacle.x, tentacle.y = cx, cy
+		tentacle.xScale = w / 32
+		tentacle.yScale = h / 32
+		tentacle.isTentacle = true
+		
+		display.remove( old )
+		physics.addBody( tentacle, "static" )
+		tentacle:play()
+	end
+end
+	
 -- Weaver antaa omat <<...>>-komennot pelin käsiteltäväksi taulukkoina. Marlow antaa
 -- viestin komennolla "annaViesti", ja kylän vanhin ottaa sen vastaan komennolla "toimitaViesti".
 local function onDialogueCommand( command )
@@ -97,6 +155,7 @@ local function onDialogueCommand( command )
 		inventory.remove( "note" )
 	elseif command[1] == "changeDark" then
 		darkOverlay.isVisible = true
+		timer.performWithDelay(1, activateMonsters)
 	end
 end
 
@@ -543,6 +602,9 @@ function scene:show( event )
 
 	local function onHeroCollision( self, event )
 		if event.phase == "began" and event.other.isEnemy then
+			hurtHero( event.other )
+		end
+		if event.phase == "began" and event.other.isTentacle then
 			hurtHero( event.other )
 		end
 		if event.phase == "began" and event.other.isTreasure and state.darkTrigger == false then
