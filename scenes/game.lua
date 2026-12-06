@@ -77,6 +77,7 @@ local invulnerableUntil = 0
 local lifeBar
 local sceneGroup
 local darkOverlay
+local menuReturn = false
 --------------------------------------------------------------------------------------
 -- Muut funktiot:
 --------------------------------------------------------------------------------------
@@ -264,9 +265,14 @@ local function onKeyEvent( action, phase )
 	-- Kun keskustelu on auki, kaikki näppäimet ohjataan dialogille.
 	if dialogue.isOpen() then
 		dialogue.handleKey( action, phase )
+		if menuReturn and not dialogue.isOpen() then
+			music.stop()
+			composer.gotoScene("scenes.menu", { effect = "fade", time = 500 })
+		end
 		return
 	end
 
+	if menuReturn then return end
 	-- Kun reppu on auki, näppäimet ohjataan inventoryyn. Menu-näppäin sulkee repun
 	-- sen sijaan että tallentaisi ja poistuisi pelistä.
 	if inventoryPanel.isOpen() then
@@ -343,6 +349,7 @@ end
 -- tai jos se on poistettu ja sitä luodaan uudelleen.
 function scene:create( event )
 	sceneGroup = self.view
+	menuReturn = false
 
 	-- Keskusteluikkunat piirretään scene-ryhmään, joka pysyy paikallaan ruudulla.
 	dialogueGroup = sceneGroup
@@ -564,6 +571,7 @@ function scene:show( event )
 	end
 
 	local function hurtHero( enemy )
+		if menuReturn == true then return end
 		local now = system.getTimer()
 		if now < invulnerableUntil then return end
 
@@ -591,7 +599,10 @@ function scene:show( event )
 		end )
 
 		if state.lifePoints <= 0 then
-			-- game over
+			menuReturn = true
+			if inventoryPanel.isOpen() then inventoryPanel.close() end
+			if player and player.stop then player:stop() end
+			dialogue.open( "gameover", dialogueGroup )
 		end
 	end
 

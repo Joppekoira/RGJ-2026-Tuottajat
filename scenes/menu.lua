@@ -30,11 +30,11 @@ local function menuListener( event )
 		local id = event.target.id
 		-- print( id )
 
-		if id == "continue" then
+		--if id == "continue" then
 			-- Jatketaan tallennetusta pelistä. Game-scene lataa tilan load-parametrilla.
-			composer.gotoScene( "scenes.game", { effect = "fade", time = 500, params = { load = true } } )
+		--	composer.gotoScene( "scenes.game", { effect = "fade", time = 500, params = { load = true } } )
 
-		elseif id == "play" then
+		if id == "play" then
 			-- Uusi peli: tyhjennetään muistissa oleva reppu, poistetaan pelitilan tallennus ja
 			-- aloitetaan tarina alusta, jotta seikkailu alkaa täysin puhtaalta pöydältä
 			-- (myös silloin, kun edellinen peli on juuri pelattu).
@@ -91,25 +91,6 @@ function scene:create( event )
 	-- Neljä nappia mahtuu ruudulle, kun aloitamme hieman ylempää kuin kolmella napilla.
 	local firstButtonY = hasSave and 150 or 210
 
-	if hasSave then
-		buttonContinue = widget.newButton(
-			{
-				x = display.contentCenterX,
-				y = firstButtonY,
-				id = "continue",
-				label = "Continue",
-				labelAlign = "center",
-				labelColor = { default={ 0.9 }, over={ 1 } },
-				onEvent = menuListener,
-				fontSize = 48,
-				font = "assets/fonts/munro.ttf",
-				shape = "rect",
-				fillColor = { default={ 0, 0.7 }, over={ 0, 0.9 } },
-				isEnabled = false,
-			}
-		)
-		sceneGroup:insert( buttonContinue )
-	end
 
 	-- Luodaan menun napit. Play aloittaa aina uuden pelin.
 	buttonPlay = widget.newButton(

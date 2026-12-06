@@ -42,7 +42,7 @@ local rows = {
 	{ actions = { "up", "down" }, label = "Movew" },
 	{ actions = { "left", "right" }, label = "Turn course" },
 	{ actions = { "inventory" }, label = "Map" },
-	{ actions = { "menu" }, label = "Save and exit" },
+	{ actions = { "menu" }, label = "Quit" },
 }
 
 --------------------------------------------------------------------------------------
