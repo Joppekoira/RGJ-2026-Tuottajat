@@ -111,41 +111,41 @@ function scene:create( event )
 	)
 	sceneGroup:insert( buttonPlay )
 
-	buttonOptions = widget.newButton(
-		{
-			x = display.contentCenterX,
-			y = buttonPlay.y + buttonPlay.height + 20,
-			id = "options",
-			label = "Options",
-			labelAlign = "center",
-			labelColor = { default={ 0.9 }, over={ 1 } },
-			onEvent = menuListener,
-			fontSize = 36,
-			font = "assets/fonts/Oldenburg-Regular.ttf",
-			shape = "rect",
-			fillColor = { default={ 0, 0.7 }, over={ 0, 0.9 } },
-			isEnabled = false,
-		}
-	)
-	sceneGroup:insert( buttonOptions )
-
-	buttonExit = widget.newButton(
-		{
-			x = display.contentCenterX,
-			y = buttonOptions.y + buttonOptions.height + 20,
-			id = "exit",
-			label = "Exit",
-			labelAlign = "center",
-			labelColor = { default={ 0.9 }, over={ 1 } },
-			onEvent = menuListener,
-			fontSize = 36,
-			font = "assets/fonts/Oldenburg-Regular.ttf",
-			shape = "rect",
-			fillColor = { default={ 0, 0.7 }, over={ 0, 0.9 } },
-			isEnabled = false,
-		}
-	)
-	sceneGroup:insert( buttonExit )
+--	buttonOptions = widget.newButton(
+--		{
+--			x = display.contentCenterX,
+--			y = buttonPlay.y + buttonPlay.height + 20,
+--			id = "options",
+--			label = "Options",
+--			labelAlign = "center",
+--			labelColor = { default={ 0.9 }, over={ 1 } },
+--			onEvent = menuListener,
+--			fontSize = 36,
+--			font = "assets/fonts/Oldenburg-Regular.ttf",
+--			shape = "rect",
+--			fillColor = { default={ 0, 0.7 }, over={ 0, 0.9 } },
+--			isEnabled = false,
+--		}
+--	)
+--	sceneGroup:insert( buttonOptions )
+--
+--	buttonExit = widget.newButton(
+--		{
+--1			x = display.contentCenterX,
+	--		y = buttonOptions.y + buttonOptions.height + 20,
+--			id = "exit",
+---			label = "Exit",
+--			labelAlign = "center",
+--			labelColor = { default={ 0.9 }, over={ 1 } },
+--			onEvent = menuListener,
+--			fontSize = 36,
+--			font = "assets/fonts/Oldenburg-Regular.ttf",
+--			shape = "rect",
+--			fillColor = { default={ 0, 0.7 }, over={ 0, 0.9 } },
+--			isEnabled = false,
+--		}
+--	)
+--	sceneGroup:insert( buttonExit )
 end
 
 
@@ -164,8 +164,8 @@ function scene:show( event )
 			buttonContinue:setEnabled( true )
 		end
 		buttonPlay:setEnabled( true )
-		buttonOptions:setEnabled( true )
-		buttonExit:setEnabled( true )
+		--buttonOptions:setEnabled( true )
+		--buttonExit:setEnabled( true )
 
 	end
 end
@@ -182,8 +182,8 @@ function scene:hide( event )
 			buttonContinue:setEnabled( false )
 		end
 		buttonPlay:setEnabled( false )
-		buttonOptions:setEnabled( false )
-		buttonExit:setEnabled( false )
+		--buttonOptions:setEnabled( false )
+		--buttonExit:setEnabled( false )
 
 	elseif ( phase == "did" ) then
 		-- Ajetaan heti kun scene on piilotettu.
